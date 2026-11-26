@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXPLORE GAME</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101522;color:white;
+ font-family:Tahoma,Arial,sans-serif;
+ padding:20px;
+}
+header{text-align:center;padding:25px 5px}
+h1{color:#42d9ff;letter-spacing:2px}
+header p{color:#aab5c8;font-size:13px}
+h2{font-size:17px;margin-top:28px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.game{
+ background:#1c2739;border:1px solid #35435b;
+ border-radius:15px;padding:18px 8px;
+ text-align:center;cursor:pointer;
+}
+.game .emoji{font-size:32px}
+.game h3{font-size:14px}
+.game p{font-size:11px;color:#aab5c8}
+button{
+ border:0;border-radius:10px;padding:13px;
+ background:#087fae;color:white;
+ font-size:14px;width:100%;margin-top:10px;
+}
+.panel{
+ background:#1c2739;border-radius:15px;
+ padding:17px;margin-top:20px;
+}
+select,input{
+ width:100%;padding:13px;margin-top:10px;
+ border-radius:9px;border:1px solid #43516a;
+ background:#101522;color:white;
+}
+#message{color:#49d9a5;font-size:13px}
+footer{text-align:center;color:#8794aa;font-size:11px;margin-top:35px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 EXPLORE GAME</h1>
+<p>دنیای اختصاصی بازی و سرگرمی</p>
+</header>
+
+<h2>🎯 انتخاب دسته بازی</h2>
+<div class="grid">
+<div class="game" onclick="choose('بازی دونفره')">
+<div class="emoji">♟️</div>
+<h3>بازی دونفره</h3>
+<p>شطرنج، دوز و تخته‌نرد</p>
+</div>
+<div class="game" onclick="choose('بازی چندنفره')">
+<div class="emoji">🃏</div>
+<h3>بازی چندنفره</h3>
+<p>حکم، منچ و مافیا</p>
+</div>
+<div class="game" onclick="choose('بازی تک‌نفره')">
+<div class="emoji">🧩</div>
+<h3>بازی تک‌نفره</h3>
+<p>پازل و سودوکو</p>
+</div>
+<div class="game" onclick="choose('بازی فکری')">
+<div class="emoji">🧠</div>
+<h3>بازی فکری</h3>
+<p>معما و چالش</p>
+</div>
+</div>
+
+<div class="panel">
+<h2>🏠 ساخت اتاق بازی</h2>
+<select id="game">
+<option>شطرنج</option>
+<option>تخته‌نرد</option>
+<option>دوز</option>
+<option>حکم</option>
+<option>منچ</option>
+<option>مافیا</option>
+<option>پازل</option>
+</select>
+<select id="players">
+<option value="1">۱ نفر</option>
+<option value="2">۲ نفر</option>
+<option value="4">۴ نفر</option>
+<option value="8">۸ نفر</option>
+</select>
+<button onclick="createRoom()">ساخت اتاق جدید</button>
+<p id="message"></p>
+</div>
+
+<footer>EXPLORE GAME © 2026</footer>
+
+<script>
+function choose(name){
+ document.getElementById('message').textContent=
+ 'دسته انتخاب شد: '+name;
+}
+function createRoom(){
+ const game=document.getElementById('game').value;
+ const count=document.getElementById('players').value;
+ document.getElementById('message').textContent=
+ 'انتخاب شما: '+game+' | ظرفیت: '+count+
+ ' نفر. اتصال اتاق در مرحله بعد راه‌اندازی می‌شود.';
+}
+</script>
+</body>
+</html>
